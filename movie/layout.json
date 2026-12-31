@@ -1,0 +1,37 @@
+{
+  "w": 1536,
+  "h": 864,
+  "dpr": 1.25,
+  "frames": 672,
+  "cursorSize": 40,
+  "pointerShadow": true,
+  "invertBeam": true,
+  "input": [
+    536,
+    738,
+    810,
+    108
+  ],
+  "cx": 941,
+  "cy": 452,
+  "size": 365,
+  "hue": 320,
+  "opacity": 0.55,
+  "samples": [
+    189,
+    272,
+    290,
+    311,
+    320,
+    355,
+    421,
+    514,
+    562,
+    572,
+    579,
+    591,
+    610,
+    652
+  ],
+  "dest": "HAAVK-Relink.mp4"
+}

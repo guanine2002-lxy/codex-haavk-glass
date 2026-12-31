@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.webp binary
+# Launcher pins the exact original SHA-256, including CRLF.
+work/liquid-src/scripts/cdp-client.mjs -text whitespace=cr-at-eol
+work/liquid-src/scripts/codex-skin.mjs -text whitespace=cr-at-eol
+*.cmd text eol=crlf

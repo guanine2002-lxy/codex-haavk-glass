@@ -1,0 +1,113 @@
+/* These rules describe the fixture's native layout, independently of the skin. */
+:root { --color-surface:#fafafa; --color-surface-elevated-secondary:#fbfbfb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 14px; color: var(--app-color-text-foreground, #32363c); background: #edf4f7; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: transparent; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #497dc1; outline-offset: 2px; }
+.icon-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon.filled { fill: currentColor; stroke-width: 1.2; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 5px; border-radius: 7px; color: var(--app-color-text-secondary, #737980); flex: none; }
+.icon-button:hover, .menu-items button:hover, .rail-button:hover { background: rgba(118, 128, 139, .1); }
+.inactive { opacity: .4; }
+#root, .fixture-window { width: 100%; height: 100%; }
+.fixture-window { display: flex; flex-direction: column; }
+.window-menu { display: flex; align-items: center; flex: 0 0 40px; min-width: 0; padding: 0 9px; gap: 23px; }
+.window-navigation { display: flex; gap: 7px; }
+.menu-items { display: flex; gap: 13px; }
+.menu-items button { padding: 4px 5px; border-radius: 5px; color: var(--app-color-text-secondary, #737980); }
+.fixture-tools { display:flex; gap:8px; margin-left:auto; }
+.fixture-settings { padding: 4px 10px; font-size: 11px; color: var(--app-color-text-secondary, #737980); border: 1px solid rgba(118,128,139,.2); border-radius: 6px; white-space: nowrap; }
+[data-app-shell-frame] { flex: 1; min-height: 0; width: 100%; display: flex; }
+.app-rail { width: 60px; flex: 0 0 60px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 6px 14px; }
+.rail-button { position: relative; display: flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; color: var(--app-color-text-secondary, #747a80); }
+.rail-button .icon { width: 25px; height: 25px; }
+.rail-button.selected { background: rgba(97,108,117,.14); color: var(--app-color-text-foreground, #32363c); }
+.notification-dot { position: absolute; width: 7px; height: 7px; background: #6274fa; border-radius: 50%; right: 5px; top: 3px; }
+.rail-divider { width: 30px; margin: 0 0 2px; height: 1px; background: rgba(118,128,139,.22); flex: none; }
+.account-button { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; margin-top: auto; flex: none; background: #d3dde2; color: #58636a; font-size: 12px; }
+aside[data-app-shell-left-panel-appearance] { width: 288px; flex: 0 0 288px; height: 100%; min-height: 0; overflow: hidden; border-radius: 18px 0 0 0; border-right: 1px solid rgba(118,128,139,.2); background: #f5f8fa; }
+[data-slate-sidebar-content] { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.sidebar-toolbar { display: flex; align-items: center; gap: 6px; padding: 14px 18px 10px; flex: none; }
+.codex-switcher { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 20px; padding: 0; margin-right: auto; }
+.codex-switcher .icon { width: 14px; height: 14px; }
+.sidebar-actions { flex: none; padding: 5px 13px 8px; }
+.sidebar-action { display: flex; align-items: center; gap: 13px; height: 40px; width: 100%; text-align: left; padding: 8px 8px; border-radius: 8px; }
+.sidebar-action:hover, .project-row:hover, .chat-row:hover { background: rgba(118,128,139,.08); }
+.dot-avatar { display: grid; place-items: center; width: 21px; height: 21px; font-size: 16px; }
+.project-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(118,128,139,.25) transparent; padding: 4px 9px 20px; }
+.nav-caption { font-weight: 500; font-size: 14px; color: var(--app-color-text-secondary, #737980); margin: 7px 12px 15px; }
+.project-group { margin-bottom: 17px; }
+.project-row { display: flex; align-items: center; gap: 13px; width: 100%; padding: 7px 12px; text-align: left; border-radius: 8px; }
+.project-row span, .chat-row { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chat-row { display: block; width: 100%; text-align: left; height: 37px; border-radius: 11px; padding: 8px 12px 8px 39px; position: relative; }
+.chat-row.active { background: rgba(111,119,125,.15); }
+.chat-status { color: #17a751; font-size: 8px; float: right; margin: 5px 0 0 7px; }
+main[data-app-shell-main-surface] { flex: 1; min-width: 0; height: 100%; position: relative; background: #fff; }
+[data-app-shell-main-content-layout] { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.chat-header { display: flex; align-items: center; flex: 0 0 63px; padding: 10px 20px; gap: 18px; border-bottom: 1px solid rgba(118,128,139,.15); }
+.chat-heading { min-width: 0; }
+.chat-project { font-size: 11px; color: var(--app-color-text-secondary, #737980); }
+h1 { font-weight: 500; font-size: 14px; line-height: 20px; margin: 1px 0 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.validation-caption { font-size: 10px; color: var(--app-color-text-secondary, #737980); margin-left: auto; white-space: nowrap; }
+.chat-header-tools { display: flex; gap: 5px; flex: none; }
+.conversation-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 38px 26px; }
+.conversation-content { width: min(760px, 100%); margin: 0 auto; }
+.user-message { max-width: 86%; width: fit-content; margin: 0 0 28px auto; padding: 11px 16px; border-radius: 18px; background: rgba(131,142,153,.11); line-height: 1.7; }
+.assistant-message { line-height: 1.9; }
+.assistant-message p { margin: 0 0 16px; }
+.quiet { color: var(--app-color-text-secondary, #737980); font-size: 12px; }
+.composer-dock { position:relative; flex: none; width: min(856px, 100%); align-self: center; padding: 0 26px 18px; }
+.fixture-footer-scrim { position:absolute; inset:0 -80px; background:var(--color-surface); pointer-events:none; }
+[data-codex-composer-root] { position:relative; min-width:0; }
+.composer-frame-stack { display:flex; flex-direction:column; gap:8px; position:relative; }
+[data-composer-surface-variant] { position:relative; border-radius:22px; background:var(--color-surface-elevated-secondary); }
+[data-composer-body] { position:relative; display:flex; flex-direction:column; padding:12px 13px 9px; }
+.composer-input { display: block; width: 100%; height: 54px; min-height: 54px; resize: none; border: 0; background: transparent; outline: none; padding: 1px 0; line-height: 1.7; }
+.composer-input::placeholder { color: var(--app-color-text-secondary, #737980); }
+.composer-tools { display: flex; align-items: center; gap: 6px; }
+.permission-picker { display:inline-flex; align-items:center; gap:6px; color:#e97725; font-size:12px; padding:5px 2px; }
+.permission-picker .icon { width:16px; height:16px; }
+.model-picker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 3px; }
+.model-effort { color:var(--app-color-text-secondary,#737980); }
+.model-picker .icon { width: 12px; height: 12px; }
+.composer-spacer { flex: 1; }
+.send-button { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #39424a; color: #fff; padding: 6px; }
+.send-button .icon { width: 18px; height: 18px; }
+.settings-content { height:100%; min-height:0; overflow:auto; padding:48px 36px; background:var(--color-surface); }
+.settings-column { width:min(860px,100%); margin:0 auto; }
+.settings-column h1 { font-size:26px; font-weight:600; margin-bottom:44px; }
+.settings-column h2 { font-size:14px; margin:34px 0 18px; font-weight:600; }
+.rounded-2xl { border-radius:16px; }
+.border { border:1px solid rgba(118,128,139,.22); }
+.settings-card { background:var(--color-surface); padding:0 20px; }
+.settings-row { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 0; }
+.settings-row + .settings-row { border-top:1px solid rgba(118,128,139,.18); }
+.settings-row strong { font-size:14px; font-weight:500; }
+.settings-row p { margin:8px 0 0; color:var(--app-color-text-secondary,#737980); font-size:12px; }
+.settings-row button { display:flex; align-items:center; gap:8px; border:1px solid rgba(118,128,139,.25); padding:5px 9px; border-radius:8px; background:var(--color-surface-elevated-secondary); }
+.settings-row input { accent-color:#526fff; width:18px; height:18px; }
+.settings-example-note { color:var(--app-color-text-secondary,#737980); font-size:11px; margin-top:24px; }
+.settings-sidebar-title { margin:18px 20px; font-size:20px; }
+.settings-search { margin:0 13px 18px; width:calc(100% - 26px); padding:10px 14px; border-radius:24px; border:0; background:var(--color-surface-elevated-secondary); color:inherit; }
+.settings-nav { display:flex; flex-direction:column; gap:4px; padding:0 13px; }
+.settings-nav button { text-align:left; padding:10px 12px; border-radius:10px; }
+.settings-nav .active { background:rgba(111,119,125,.15); }
+#runtime-error { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 2147483647; background: #fff1ed; color: #813624; padding: 16px; border: 1px solid #d68f79; border-radius: 12px; max-width: 90vw; }
+@media (max-width: 900px) {
+  aside[data-app-shell-left-panel-appearance] { width: 246px; flex-basis: 246px; }
+  .sidebar-toolbar { padding-left: 16px; padding-right: 12px; }
+  .validation-caption { max-width: 120px; white-space: normal; line-height: 1.4; }
+  .chat-header { padding-left: 16px; padding-right: 12px; gap: 12px; }
+  .conversation-scroll { padding: 26px 18px; }
+  .composer-dock { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 650px) {
+  /* A narrow viewport scrolls this desktop fixture; it does not move or hide native controls. */
+  .fixture-window { min-width: 650px; }
+  #root { overflow-x: auto; }
+  .window-menu { gap: 12px; }
+  .menu-items { gap: 5px; }
+}

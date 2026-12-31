@@ -1,0 +1,37 @@
+Portable fluid backdrop core
+Code license: AGPL-3.0-only. Full text: ../../LICENSE.
+
+Direct source:
+  https://github.com/SuperSgdk/DSH-Liquid-Glass-Theme
+  commit 98d2873334ce42e5cb26b5031165207d040645b1
+  src/client/fluid-shader.ts (TypeScript wrapper, not current GLSL)
+  src/client/fluid-tones.ts
+  src/client/fluid-interactions.ts
+
+Original project: Aqua / DSH-Transparent-UI-Plugin by John Wu
+(WYH66666666), copyright 2026.
+  https://github.com/WYH66666666/DSH-Transparent-UI-Plugin
+  License checked at d94431a95bd147c11ef3fe95fa1915d1e96b028b
+Both repositories declare AGPL-3.0; existing attribution is preserved.
+Community contribution: Cyber-Yu-Git, hidden-canvas safeguards (PR #5).
+
+Portable adaptation and follow-up repairs, 2026-10-02 to 2026-10-03:
+  - All three GLSL programs independently rewritten: vertex mapping,
+    neighboring-sample flow diffusion, compact pointer velocity injection,
+    moving sinusoidal layers and continuous three-color blending.
+  - 2026-10-03: independently implemented smooth lattice fields and advected
+    domain warping for visible rolling color pools; adjusted animation timing.
+  - 2026-10-03 follow-up: replaced the cloudy multi-octave density renderer
+    with CSS-pixel-scaled, cross-coupled waves. Recreated the DSH visual recipe
+    (slow phase, direction/strength fields, harmonic shears and ordered soft
+    palette blending) using this renderer's own lattice field and lifecycle.
+    No website shader strings are included; the noise pattern is independent.
+  - Website-derived mesh implementation replaced with independent code.
+  - Continuous upstream palette and TypeScript renderer lifecycle retained.
+  - Added host-independent mount/update/dispose/status, GL disposal and
+    flow-target resizing, reduced-motion redraw and CSS fallback.
+
+The former website-copying comments do not establish a redistribution
+license for that site's source. Those implementations are not distributed
+here. No DeepSeek logo, fish, source-project fonts, host bundle, settings
+service or DSH application code is included.

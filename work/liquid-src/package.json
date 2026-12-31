@@ -1,0 +1,36 @@
+{
+  "name": "codex-haavk-glass",
+  "version": "0.2.0-dev",
+  "private": true,
+  "type": "module",
+  "description": "Codex 液态玻璃 · HAAVK 开场、粒子交互与流体背景",
+  "license": "AGPL-3.0-only",
+  "author": "SuperSgdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guanine2002-lxy/codex-haavk-glass.git",
+    "directory": "work/liquid-src"
+  },
+  "homepage": "https://github.com/guanine2002-lxy/codex-haavk-glass#readme",
+  "bugs": {
+    "url": "https://github.com/guanine2002-lxy/codex-haavk-glass/issues"
+  },
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
+    "typecheck": "tsc --project tsconfig.json",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview.mjs",
+    "skin:inspect": "node scripts/codex-skin.mjs --inspect",
+    "skin:apply": "node scripts/codex-skin.mjs --apply",
+    "skin:remove": "node scripts/codex-skin.mjs --remove"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
